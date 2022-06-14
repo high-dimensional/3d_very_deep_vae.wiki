@@ -62,3 +62,20 @@
 | `discard_abnormally_small_niftis` | bool |        | False    | True    |
 | `apply_augmentations_to_validation_set` | bool |  | False    | False   |
 | `visualise_training_pipeline_before_starting` | bool | | False | True  |
+
+
+## Options for specifying model architecture
+
+Bottom-up graph
+
+  * `channels`
+  * `channels_hidden`
+  * `kernel_sizes_bottom_up`
+
+Top-down graph
+
+  * `channels_top_down`
+  * `channels_hidden_top_down`
+  * `channels_per_latent`
+  * `latents_per_channel`
+  * `kernel_sizes_top_down`
