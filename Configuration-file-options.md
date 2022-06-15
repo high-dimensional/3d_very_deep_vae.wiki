@@ -36,14 +36,14 @@
 | `plot_gradient_norms`       | bool  |             | False    | True    | Plot the norms of the gradients after each epoch
 | `apply_mask_in_input_space` | bool  |             | False    | False   | DEPRECATED! IN THE PAST THIS WOULD TURN COST FUNCTION MASKING ON/OFF, BUT IT NOT LONGER DOES ANYTHING
 | `include_mask_in_loader`    | bool  |             | False    | False   | AGAIN, DEPRECATED (SAME MASK AS ABOVE)
-| `resume_from_checkpoint`    | bool  |             | False    | False   |
-| `restore_optimiser`         | bool  |             | False    | True    |
-| `keep_every_checkpoint`     | bool  |             | False    | True    |
-| `predict_x_var`             | bool  |             | False    | True    |
-| `use_precision_reweighting` | bool  |             | False    | False   |
-| `verbose`                   | bool  |             | False    | True    |
-| `bottleneck_resnet_encoder` | bool  |             | False    | True    |
-| `normalise_weight_by_depth` | bool  |             | False    | True    |
+| `resume_from_checkpoint`    | bool  |             | False    | False   | Resume training from a checkpoint
+| `restore_optimiser`         | bool  |             | False    | True    | When resuming training also restore the state of the optimiser (set to False to reset the optimiser’s parameters and start training from epoch 0)
+| `keep_every_checkpoint`     | bool  |             | False    | True    | Save, and keep, a checkpoint every epoch rather than just keeping the latest one
+| `predict_x_var`             | bool  |             | False    | True    | Model the scale, not just the location, of the Gaussian distribution of the input given its latent
+| `use_precision_reweighting` | bool  |             | False    | False   | Re-weight the locations and scales of the prior and posterior distributions according to the Ladder VAEs article
+| `verbose`                   | bool  |             | False    | True    | Slightly more output.
+| `bottleneck_resnet_encoder` | bool  |             | False    | True    | In the encoder, use a 3 layer Resnet block with a middle layer that has fewer channels than the output layer (the bottleneck).
+| `normalise_weight_by_depth` | bool  |             | False    | True    | Normalise each convolution block’s randomly initialised kernel parameters by the (square root of the) depth of that block.
 | `zero_biases`               | bool  |             | False    | True    |
 | `use_rezero`                | bool  |             | False    | False   |
 | `veto_batch_norm`           | bool  |             | False    | True    |
