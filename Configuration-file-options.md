@@ -50,16 +50,16 @@
 | `veto_transformations`      | bool  |             | False    | False   | Don’t apply augmentations
 | `use_nii_data`              | bool  |             | False    | True    | DEPRECATED! Should always be true: the only data we consume comes in the form if nifits (.nii)..
 | `nifti_standardise`         | bool  |             | False    | True    | APPEARS TO BE DEPRECATED… (WOULD HAVE CONTROLLED Z-SCORING OF INPUT)
-| `shuffle_niftis`            | bool  |             | False    | False   |
-| `save_recons_to_mat`        | bool  |             | False    | False   |
-| `use_DDP`                   | bool  |             | False    | True    |
-| `convolutional_downsampling` | bool |             | False    | False   |
-| `predict_x_var_with_sigmoid` | bool |             | False    | True    |
-| `base_recons_on_train_loader` | bool|             | False    | False   |
-| `only_use_one_conv_block_at_top` | bool |         | False    | False   |
-| `separate_hidden_loc_scale_convs` | bool |        | False    | False   |
-| `separate_output_loc_scale_convs` | bool |        | False    | False   |
-| `discard_abnormally_small_niftis` | bool |        | False    | True    |
+| `shuffle_niftis`            | bool  |             | False    | False   | Randomise the order of the list of niftis before splitting into train and test sets.
+| `save_recons_to_mat`        | bool  |             | False    | False   | DEPRECATED!
+| `use_DDP`                   | bool  |             | False    | True    | DEPRECATED!
+| `convolutional_downsampling` | bool |             | False    | False   | Down-sample using stride-two convolutions, rather than 0.5 nearest neighbour downsampling
+| `predict_x_var_with_sigmoid` | bool |             | False    | True    | Predict the scale of the Gaussian distribution of the input given its latent using a (scaled) sigmoid, rather than predicting the natural logarithm of the scale and exponentiating to find the scale
+| `base_recons_on_train_loader` | bool|             | False    | False   | When plotting reconstructions, use the training data rather than validation data
+| `only_use_one_conv_block_at_top` | bool |         | False    | False   | Use a truncated sequence of layers to predict from the latents the location and scale of the Gaussian distribution of the input given its latent
+| `separate_hidden_loc_scale_convs` | bool |        | False    | False   | Do not use a single convolutional block, with a two-channel output, to predict the location and scale of the prior and posterior Gaussian distributions of the latents. Instead use one block each.
+| `separate_output_loc_scale_convs` | bool |        | False    | False   | As above, but for the Gaussian distribution of the input given its latent
+| `discard_abnormally_small_niftis` | bool |        | False    | True    | DEPRECATED!
 | `apply_augmentations_to_validation_set` | bool |  | False    | False   |
 | `visualise_training_pipeline_before_starting` | bool | | False | True  |
 
