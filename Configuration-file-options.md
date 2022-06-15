@@ -11,11 +11,11 @@
 | `channels_hidden`           | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of intermediate channels in the encoder’s Resnet blocks
 | `channels_top_down`         | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of output channels in the decoder’s Resnet blocks
 | `channels_hidden_top_down`  | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of intermediate channels in the decoder’s Resnet blocks
-| `warmup_iterations`         | int   | > 0         | False    | 50      |
-| `plot_recons_period`        | int   | > 0         | False    | 1       |
-| `subjects_to_plot`          | int   | > 0         | False    | 4       |
-| `validation_period`         | int   | > 0         | False    | 1       |
-| `save_period`               | int   | > 0         | False    | 1       |
+| `warmup_iterations`         | int   | > 0         | False    | 50      | Iterations to wait before skipping excessively large gradient updates
+| `plot_recons_period`        | int   | > 0         | False    | 1       | Frequency (in epochs) with which to plot reconstructions
+| `subjects_to_plot`          | int   | > 0         | False    | 4       | Number of subjects to include when plotting reconstructions
+| `validation_period`         | int   | > 0         | False    | 1       | Frequency (in epochs) with which to evaluate the model on the validation set
+| `save_period`               | int   | > 0         | False    | 1       | Frequency (in epochs) with which to save checkpoints
 | `l2_reg_coeff`              | float | > 0         | False    | 1e-4    | Coefficient scaling L2 regularization term in objective
 | `learning_rate`             | float | > 0         | False    | 1e-3    | Scalar controlling magnitude of stochastic gradient steps
 | `train_frac`                | float | in [0,1]    | False    | 0.95    | Fraction of data to use for training with remainder used for validation
