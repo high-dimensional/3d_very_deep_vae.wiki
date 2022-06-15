@@ -1,11 +1,11 @@
 | Key                         | Type  | Constraints | Required | Default | Description                       
 |-----------------------------|-------|-------------|----------|---------|------------------------------------------
-| `total_epochs`              | int   | > 0         | True     |         | Total number of epochs to train model for
-| `batch_size`                | int   | > 0         | True     |         | Number of training points in each minibatch
-| `nii_target_shape`          | list[int] | >0, power of 2, length == 3 | True | | Resolution of training images along each dimension
-| `latents_per_channel`       | list[int] | >0, length == log2(resolution) + 1? | True  | | Misnomer! Should be ‘latent_feature_maps_per_resolution’. Number of latent feature maps at each resolution.
-| `channels_per_latent`       | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of output channels per latent feature map.
-| `channels`                  | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of output channels in the encoder’s Resnet blocks
+| `total_epochs`              | int   | > 0         | True     |   1      | Total number of epochs to train model for
+| `batch_size`                | int   | > 0         | True     |   1      | Number of training points in each minibatch
+| `nii_target_shape`          | list[int] | >0, power of 2, length == 3 | True | [128, 128, 128] | Resolution of training images along each dimension
+| `latents_per_channel`       | list[int] | >0, length == log2(resolution) + 1? | True  | [log2(resolution) + 1, log2(resolution), log2(resolution) - 1, …, 1] | Misnomer! Should be ‘latent_feature_maps_per_resolution’. Number of latent feature maps at each resolution.
+| `channels_per_latent`       | list[int] | >0, length == log2(resolution) + 1? | True  | [20, ..., 20] | Number of output channels per latent feature map.
+| `channels`                  | list[int] | >0, length == log2(resolution) + 1? | True  | [20, 40, 60, …, 20 x log2(resolution) + 1] | Number of output channels in the encoder’s Resnet blocks
 | `kernel_sizes_bottom_up`    | list[int] | >0, length == log2(resolution) + 1? | True  | | The encoder’s kernel (filter) side lengths
 | `kernel_sizes_top_down`     | list[int] | >0, length == log2(resolution) + 1? | True  | | The decoder’s kernel (filter) side lengths
 | `channels_hidden`           | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of intermediate channels in the encoder’s Resnet blocks
