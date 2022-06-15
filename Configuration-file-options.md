@@ -34,31 +34,31 @@
 | `new_model`                 | bool  |             | False    | True    | SHOULD ALWAYS BE TRUE! It was originally to support backwards compatibility with an older architecture…
 | `use_abs_not_square`        | bool  |             | False    | False   | Use absolute difference rather than sum of squares when computing the log likelihood
 | `plot_gradient_norms`       | bool  |             | False    | True    | Plot the norms of the gradients after each epoch
-| `apply_mask_in_input_space` | bool  |             | False    | False   | DEPRECATED! IN THE PAST THIS WOULD TURN COST FUNCTION MASKING ON/OFF, BUT IT NOT LONGER DOES ANYTHING
+| `apply_mask_in_input_space` | bool  |             | False    | False   | DEPRECATED! IN THE PAST THIS WOULD TURN COST FUNCTION MASKING ON/OFF, BUT IT NO LONGER DOES ANYTHING
 | `include_mask_in_loader`    | bool  |             | False    | False   | AGAIN, DEPRECATED (SAME MASK AS ABOVE)
 | `resume_from_checkpoint`    | bool  |             | False    | False   | Resume training from a checkpoint
-| `restore_optimiser`         | bool  |             | False    | True    | When resuming training also restore the state of the optimiser (set to False to reset the optimiser’s parameters and start training from epoch 0)
+| `restore_optimiser`         | bool  |             | False    | True    | When resuming training, restore the state of the optimiser (set to False to reset the optimiser’s parameters and start training from epoch 0)
 | `keep_every_checkpoint`     | bool  |             | False    | True    | Save, and keep, a checkpoint every epoch rather than just keeping the latest one
 | `predict_x_var`             | bool  |             | False    | True    | Model the scale, not just the location, of the Gaussian distribution of the input given its latent
-| `use_precision_reweighting` | bool  |             | False    | False   | Re-weight the locations and scales of the prior and posterior distributions according to the Ladder VAEs article
-| `verbose`                   | bool  |             | False    | True    | Slightly more output.
-| `bottleneck_resnet_encoder` | bool  |             | False    | True    | In the encoder, use a 3 layer Resnet block with a middle layer that has fewer channels than the output layer (the bottleneck).
+| `use_precision_reweighting` | bool  |             | False    | False   | Re-weight the locations and scales of the prior and posterior distributions of the latents according to the Ladder VAE article
+| `verbose`                   | bool  |             | False    | True    | Print more output
+| `bottleneck_resnet_encoder` | bool  |             | False    | True    | In the encoder, use a three layer Resnet block with a middle layer that has fewer channels than the output layer (the bottleneck). Alternatively, use a two-layer Resnet block whose layers have equal numbers of output channels
 | `normalise_weight_by_depth` | bool  |             | False    | True    | Normalise each convolution block’s randomly initialised kernel parameters by the (square root of the) depth of that block.
-| `zero_biases`               | bool  |             | False    | True    | Set each convolution block’s bias to zero when initialising
+| `zero_biases`               | bool  |             | False    | True    | Set each convolution block’s bias to zero after initialising it
 | `use_rezero`                | bool  |             | False    | False   | Use skip connections where the ‘non-skip’ part of the layer is multiplied by a scalar initialised to zero, as per the Rezero article.
-| `veto_batch_norm`           | bool  |             | False    | True    | Don’t use batch normalisation anywhere
-| `veto_transformations`      | bool  |             | False    | False   | Don’t apply augmentations
+| `veto_batch_norm`           | bool  |             | False    | True    | Do not use batch normalisation anywhere
+| `veto_transformations`      | bool  |             | False    | False   | Do not apply augmentations to the training data
 | `use_nii_data`              | bool  |             | False    | True    | DEPRECATED! Should always be true: the only data we consume comes in the form if nifits (.nii)..
-| `nifti_standardise`         | bool  |             | False    | True    | APPEARS TO BE DEPRECATED… (WOULD HAVE CONTROLLED Z-SCORING OF INPUT)
+| `nifti_standardise`         | bool  |             | False    | True    | APPEARS TO BE DEPRECATED… (THIS WOULD HAVE CONTROLLED Z-SCORING OF INPUT)
 | `shuffle_niftis`            | bool  |             | False    | False   | Randomise the order of the list of niftis before splitting into train and test sets.
 | `save_recons_to_mat`        | bool  |             | False    | False   | DEPRECATED!
 | `use_DDP`                   | bool  |             | False    | True    | DEPRECATED!
-| `convolutional_downsampling` | bool |             | False    | False   | Down-sample using stride-two convolutions, rather than 0.5 nearest neighbour downsampling
-| `predict_x_var_with_sigmoid` | bool |             | False    | True    | Predict the scale of the Gaussian distribution of the input given its latent using a (scaled) sigmoid, rather than predicting the natural logarithm of the scale and exponentiating to find the scale
-| `base_recons_on_train_loader` | bool|             | False    | False   | When plotting reconstructions, use the training data rather than validation data
+| `convolutional_downsampling` | bool |             | False    | False   | Down-sample using stride-two convolutions, rather than x2 nearest neighbour downsampling
+| `predict_x_var_with_sigmoid` | bool |             | False    | True    | Predict the scale of the Gaussian distribution of the input given its latent using a (scaled) sigmoid, rather than predicting the natural logarithm of the scale then exponentiating
+| `base_recons_on_train_loader` | bool|             | False    | False   | When plotting reconstructions, reconstruct the training data rather than the validation data
 | `only_use_one_conv_block_at_top` | bool |         | False    | False   | Use a truncated sequence of layers to predict from the latents the location and scale of the Gaussian distribution of the input given its latent
-| `separate_hidden_loc_scale_convs` | bool |        | False    | False   | Do not use a single convolutional block, with a two-channel output, to predict the location and scale of the prior and posterior Gaussian distributions of the latents. Instead use one block each.
-| `separate_output_loc_scale_convs` | bool |        | False    | False   | As above, but for the Gaussian distribution of the input given its latent
+| `separate_hidden_loc_scale_convs` | bool |        | False    | False   | Do not just use one convolutional block, with a two-channel output, to predict the location and scale of the prior and posterior Gaussian distributions of the latents. Instead use separate blocks for the location and scale.
+| `separate_output_loc_scale_convs` | bool |        | False    | False   | As above, but for the distribution of the input given its latent
 | `discard_abnormally_small_niftis` | bool |        | False    | True    | DEPRECATED!
 | `apply_augmentations_to_validation_set` | bool |  | False    | False   | Apply to the validation set the same augmentations applied to the training set
 | `visualise_training_pipeline_before_starting` | bool | | False | True  | Plot examples of the augmented training points before training begins
