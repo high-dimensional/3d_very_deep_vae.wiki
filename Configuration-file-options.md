@@ -19,12 +19,12 @@
 | `l2_reg_coeff`              | float | > 0         | False    | 1e-4    | Coefficient scaling L2 regularization term in objective
 | `learning_rate`             | float | > 0         | False    | 1e-3    | Scalar controlling magnitude of stochastic gradient steps
 | `train_frac`                | float | in [0,1]    | False    | 0.95    | Fraction of data to use for training with remainder used for validation
-| `gradient_clipping_value`   | float | > 0         | False    | 1e2     |
-| `gradient_skipping_value`   | float | > 0         | False    | 1e12    |
-| `sequence_type`             | str   | {"flair", "dwi"} | False | "flair" |
-| `likelihood`                | str   | {"Gaussian", ?} | False    | "Gaussian" |
-| `variance_hidden_clamp_bounds` | list[float] | Positive | False | `[0.001, 1]` |
-| `variance_output_clamp_bounds` | list[float] | Positive | False | `[0.01, 1]`  |
+| `gradient_clipping_value`   | float | > 0         | False    | 1e2     | Upper limit for the gradient norm, used when clamping before applying gradient updates
+| `gradient_skipping_value`   | float | > 0         | False    | 1e12    | If the gradient norm exceeds this value, skip that iteration’s gradient update
+| `sequence_type`             | str   | {"flair", "dwi"} | False | "flair" | HMMM. THIS IS DEPRECATED: FIRST STEP TO REMOVING IT WOULD BE TO ALWAYS SET IT TO ‘flair’... (We do not here vary the architecture based on the imaging modality…) 
+| `likelihood`                | str   | {"Gaussian", ?} | False    | "Gaussian" | Choice of likelihood function. I’M NOT SURE IF ANYTHING OTHER THAN ‘Gaussian’ IS (FULLY) IMPLEMENTED HERE!
+| `variance_hidden_clamp_bounds` | list[float] | Positive | False | `[0.001, 1]` | Lower and upper bound on the variance of the prior and posterior Gaussian distributions of the latent variables
+| `variance_output_clamp_bounds` | list[float] | Positive | False | `[0.01, 1]`  | Lower and upper bound on the Gaussian distribution of the input given the latent
 | `latents_per_channel_weight_sharing` | str \| list[bool] | {"none", "all"} or length = ? | False | "none" |
 | `latents_to_use`                     | str \| list[bool] | {"none", "all"} or length = ? | False | "all"  |
 | `latents_to_optimise`                | str \| list[bool] | {"none", "all"} or length = ? | False | "all"  |
