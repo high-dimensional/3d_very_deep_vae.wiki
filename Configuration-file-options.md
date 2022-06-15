@@ -60,8 +60,8 @@
 | `separate_hidden_loc_scale_convs` | bool |        | False    | False   | Do not use a single convolutional block, with a two-channel output, to predict the location and scale of the prior and posterior Gaussian distributions of the latents. Instead use one block each.
 | `separate_output_loc_scale_convs` | bool |        | False    | False   | As above, but for the Gaussian distribution of the input given its latent
 | `discard_abnormally_small_niftis` | bool |        | False    | True    | DEPRECATED!
-| `apply_augmentations_to_validation_set` | bool |  | False    | False   |
-| `visualise_training_pipeline_before_starting` | bool | | False | True  |
+| `apply_augmentations_to_validation_set` | bool |  | False    | False   | Apply to the validation set the same augmentations applied to the training set
+| `visualise_training_pipeline_before_starting` | bool | | False | True  | Plot examples of the augmented training points before training begins
 
 
 ## Options for specifying model architecture
