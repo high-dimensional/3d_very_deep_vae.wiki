@@ -3,7 +3,7 @@
 | `total_epochs`              | int   | > 0         | True     |         | Total number of epochs to train model for
 | `batch_size`                | int   | > 0         | True     |         | Number of training points in each minibatch
 | `nii_target_shape`          | list[int] | >0, power of 2, length == 3 | True | | Resolution of training images along each dimension
-| `latents_per_channel`       | list[int] | >0, length == log2(resolution) + 1? | True  | | 
+| `latents_per_channel`       | list[int] | >0, length == log2(resolution) + 1? | True  | | Misnomer! Should be ‘latent_feature_maps_per_resolution’. Number of latent feature maps at each resolution.
 | `channels_per_latent`       | list[int] | >0, length == log2(resolution) + 1? | True  | | 
 | `channels`                  | list[int] | >0, length == log2(resolution) + 1? | True  | | 
 | `kernel_sizes_bottom_up`    | list[int] | >0, length == log2(resolution) + 1? | True  | | 
