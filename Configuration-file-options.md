@@ -37,7 +37,7 @@
 | `apply_mask_in_input_space` | bool  |             | False    | False   | DEPRECATED! IN THE PAST THIS WOULD TURN COST FUNCTION MASKING ON/OFF, BUT IT NO LONGER DOES ANYTHING
 | `include_mask_in_loader`    | bool  |             | False    | False   | AGAIN, DEPRECATED (SAME MASK AS ABOVE)
 | `resume_from_checkpoint`    | bool  |             | False    | False   | Resume training from a checkpoint
-| `restore_optimiser`         | bool  |             | False    | True    | When resuming training, restore the state of the optimiser (set to False to reset the optimiser’s parameters and start training from epoch 0)
+| `restore_optimiser`         | bool  |             | False    | True    | When resuming training, restore the state of the optimiser (set to False to reset the optimiser’s parameters and start training from epoch 1)
 | `keep_every_checkpoint`     | bool  |             | False    | True    | Save, and keep, a checkpoint every epoch rather than just keeping the latest one
 | `predict_x_var`             | bool  |             | False    | True    | Model the scale, not just the location, of the Gaussian distribution of the input given its latent
 | `use_precision_reweighting` | bool  |             | False    | False   | Re-weight the locations and scales of the prior and posterior distributions of the latents according to the Ladder VAE article
