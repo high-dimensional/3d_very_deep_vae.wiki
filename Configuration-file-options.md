@@ -25,7 +25,7 @@
 | `likelihood`                | str   | {"Gaussian", ?} | False    | "Gaussian" | Choice of likelihood function. I’M NOT SURE IF ANYTHING OTHER THAN ‘Gaussian’ IS (FULLY) IMPLEMENTED HERE!
 | `variance_hidden_clamp_bounds` | list[float] | Positive | False | `[0.001, 1]` | Lower and upper bound on the variance of the prior and posterior Gaussian distributions of the latent variables
 | `variance_output_clamp_bounds` | list[float] | Positive | False | `[0.01, 1]`  | Lower and upper bound on the Gaussian distribution of the input given the latent
-| `latents_per_channel_weight_sharing` | str \| list[bool] | {"none", "all"} or length = log2(resolution) + 1 | False | "none" | At each resolution (decreasing order), 'True' means one shared set of weights only at that resolution to predict the latents at that resolution.
+| `latents_per_channel_weight_sharing` | str \| list[bool] | {"none", "all"} or length = log2(resolution) + 1 | False | "none" | At each resolution (decreasing order), 'True' means use a shared set of weights at that resolution to predict the latents at that resolution.
 | `latents_to_use`                     | str \| list[bool] | {"none", "all"} or length = log2(resolution) + 1 | False | "all"  | If not ‘None’, then latents_to_use[k]=‘False’ means replace the latents at resolution k with deterministic Resnet blocks.
 | `latents_to_optimise`                | str \| list[bool] | {"none", "all"} or length = log2(resolution) + 1 | False | "all"  | If not ‘None’, then latents_to_use[k]=‘False’ means withhold from the optimiser the parameters for the layers that predict the latents at resolution k
 | `half_precision`            | bool  |             | False    | False   | Whether to train model using 16-bit floating point precision
