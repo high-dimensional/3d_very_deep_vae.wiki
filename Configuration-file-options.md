@@ -44,12 +44,12 @@
 | `verbose`                   | bool  |             | False    | True    | Slightly more output.
 | `bottleneck_resnet_encoder` | bool  |             | False    | True    | In the encoder, use a 3 layer Resnet block with a middle layer that has fewer channels than the output layer (the bottleneck).
 | `normalise_weight_by_depth` | bool  |             | False    | True    | Normalise each convolution block’s randomly initialised kernel parameters by the (square root of the) depth of that block.
-| `zero_biases`               | bool  |             | False    | True    |
-| `use_rezero`                | bool  |             | False    | False   |
-| `veto_batch_norm`           | bool  |             | False    | True    |
-| `veto_transformations`      | bool  |             | False    | False   |
-| `use_nii_data`              | bool  |             | False    | True    |
-| `nifti_standardise`         | bool  |             | False    | True    |
+| `zero_biases`               | bool  |             | False    | True    | Set each convolution block’s bias to zero when initialising
+| `use_rezero`                | bool  |             | False    | False   | Use skip connections where the ‘non-skip’ part of the layer is multiplied by a scalar initialised to zero, as per the Rezero article.
+| `veto_batch_norm`           | bool  |             | False    | True    | Don’t use batch normalisation anywhere
+| `veto_transformations`      | bool  |             | False    | False   | Don’t apply augmentations
+| `use_nii_data`              | bool  |             | False    | True    | DEPRECATED! Should always be true: the only data we consume comes in the form if nifits (.nii)..
+| `nifti_standardise`         | bool  |             | False    | True    | APPEARS TO BE DEPRECATED… (WOULD HAVE CONTROLLED Z-SCORING OF INPUT)
 | `shuffle_niftis`            | bool  |             | False    | False   |
 | `save_recons_to_mat`        | bool  |             | False    | False   |
 | `use_DDP`                   | bool  |             | False    | True    |
