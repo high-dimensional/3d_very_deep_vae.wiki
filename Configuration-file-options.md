@@ -6,11 +6,11 @@
 | `latents_per_channel`       | list[int] | >0, length == log2(resolution) + 1? | True  | [log2(resolution) + 1, log2(resolution), log2(resolution) - 1, …, 1] | Misnomer! Should be ‘latent_feature_maps_per_resolution’. Number of latent feature maps at each resolution.
 | `channels_per_latent`       | list[int] | >0, length == log2(resolution) + 1? | True  | [20, ..., 20] | Number of output channels per latent feature map.
 | `channels`                  | list[int] | >0, length == log2(resolution) + 1? | True  | [20, 40, 60, …, 20 x log2(resolution) + 1] | Number of output channels in the encoder’s Resnet blocks
-| `kernel_sizes_bottom_up`    | list[int] | >0, length == log2(resolution) + 1? | True  | | The encoder’s kernel (filter) side lengths
-| `kernel_sizes_top_down`     | list[int] | >0, length == log2(resolution) + 1? | True  | | The decoder’s kernel (filter) side lengths
-| `channels_hidden`           | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of intermediate channels in the encoder’s Resnet blocks
-| `channels_top_down`         | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of output channels in the decoder’s Resnet blocks
-| `channels_hidden_top_down`  | list[int] | >0, length == log2(resolution) + 1? | True  | | Number of intermediate channels in the decoder’s Resnet blocks
+| `kernel_sizes_bottom_up`    | list[int] | >0, length == log2(resolution) + 1? | True  | [3, …, 3, 2, 1] | The encoder’s kernel (filter) side lengths
+| `kernel_sizes_top_down`     | list[int] | >0, length == log2(resolution) + 1? | True  | [3, …, 3, 2, 1] | The decoder’s kernel (filter) side lengths
+| `channels_hidden`           | list[int] | >0, length == log2(resolution) + 1? | True  | Set equal to 'channels' | Number of intermediate channels in the encoder’s Resnet blocks
+| `channels_top_down`         | list[int] | >0, length == log2(resolution) + 1? | True  | Set equal to 'channels' | Number of output channels in the decoder’s Resnet blocks
+| `channels_hidden_top_down`  | list[int] | >0, length == log2(resolution) + 1? | True  | Set equal to 'channels' | Number of intermediate channels in the decoder’s Resnet blocks
 | `warmup_iterations`         | int   | > 0         | False    | 50      | Iterations to wait before skipping excessively large gradient updates
 | `plot_recons_period`        | int   | > 0         | False    | 1       | Frequency (in epochs) with which to plot reconstructions
 | `subjects_to_plot`          | int   | > 0         | False    | 4       | Number of subjects to include when plotting reconstructions
