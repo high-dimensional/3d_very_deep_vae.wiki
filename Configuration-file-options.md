@@ -25,17 +25,17 @@
 | `likelihood`                | str   | {"Gaussian", ?} | False    | "Gaussian" | Choice of likelihood function. I’M NOT SURE IF ANYTHING OTHER THAN ‘Gaussian’ IS (FULLY) IMPLEMENTED HERE!
 | `variance_hidden_clamp_bounds` | list[float] | Positive | False | `[0.001, 1]` | Lower and upper bound on the variance of the prior and posterior Gaussian distributions of the latent variables
 | `variance_output_clamp_bounds` | list[float] | Positive | False | `[0.01, 1]`  | Lower and upper bound on the Gaussian distribution of the input given the latent
-| `latents_per_channel_weight_sharing` | str \| list[bool] | {"none", "all"} or length = ? | False | "none" |
-| `latents_to_use`                     | str \| list[bool] | {"none", "all"} or length = ? | False | "all"  |
-| `latents_to_optimise`                | str \| list[bool] | {"none", "all"} or length = ? | False | "all"  |
+| `latents_per_channel_weight_sharing` | str \| list[bool] | {"none", "all"} or length = ? | False | "none" | If not ‘None’, latents_per_channel_weight_sharing [k] = True means that we use one shared set of weights only at that resolution to predict the latents at that resolution.
+| `latents_to_use`                     | str \| list[bool] | {"none", "all"} or length = ? | False | "all"  | If not ‘None’, then latents_to_use[k]=‘False’ means replace the latents at resolution k with deterministic Resnet blocks.
+| `latents_to_optimise`                | str \| list[bool] | {"none", "all"} or length = ? | False | "all"  | If not ‘None’, then latents_to_use[k]=‘False’ means withhold from the optimiser the parameters for the layers that predict the latents at resolution k
 | `half_precision`            | bool  |             | False    | False   | Whether to train model using 16-bit floating point precision
 | `print_model`               | bool  |             | False    | False   | Whether to display text representation of model at start of training
-| `use_tanh_output`           | bool  |             | False    | True    |
-| `new_model`                 | bool  |             | False    | True    |
-| `use_abs_not_square`        | bool  |             | False    | False   |
-| `plot_gradient_norms`       | bool  |             | False    | True    |
-| `apply_mask_in_input_space` | bool  |             | False    | False   |
-| `include_mask_in_loader`    | bool  |             | False    | False   |
+| `use_tanh_output`           | bool  |             | False    | True    | Activation function used when predicting the location of the Gaussian distribution of the input given its latent. Alternative is torch.sigmoid()
+| `new_model`                 | bool  |             | False    | True    | SHOULD ALWAYS BE TRUE! It was originally to support backwards compatibility with an older architecture…
+| `use_abs_not_square`        | bool  |             | False    | False   | Use absolute difference rather than sum of squares when computing the log likelihood
+| `plot_gradient_norms`       | bool  |             | False    | True    | Plot the norms of the gradients after each epoch
+| `apply_mask_in_input_space` | bool  |             | False    | False   | DEPRECATED! IN THE PAST THIS WOULD TURN COST FUNCTION MASKING ON/OFF, BUT IT NOT LONGER DOES ANYTHING
+| `include_mask_in_loader`    | bool  |             | False    | False   | AGAIN, DEPRECATED (SAME MASK AS ABOVE)
 | `resume_from_checkpoint`    | bool  |             | False    | False   |
 | `restore_optimiser`         | bool  |             | False    | True    |
 | `keep_every_checkpoint`     | bool  |             | False    | True    |
